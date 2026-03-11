@@ -1,0 +1,142 @@
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+@layer base {
+  * {
+    @apply transition-colors duration-200;
+  }
+
+  html {
+    scroll-behavior: smooth;
+  }
+
+  body {
+    @apply font-body antialiased;
+  }
+
+  /* Scrollbar dark */
+  ::-webkit-scrollbar {
+    width: 6px;
+    height: 6px;
+  }
+
+  ::-webkit-scrollbar-track {
+    @apply bg-dark-800;
+  }
+
+  ::-webkit-scrollbar-thumb {
+    @apply bg-primary-600 rounded-full;
+  }
+
+  ::-webkit-scrollbar-thumb:hover {
+    @apply bg-primary-500;
+  }
+}
+
+@layer components {
+  .glass-card {
+    @apply bg-white/5 backdrop-blur-md border border-white/10 rounded-2xl;
+  }
+
+  .glass-card-light {
+    @apply bg-white/80 backdrop-blur-md border border-primary-100 rounded-2xl shadow-lg;
+  }
+
+  .btn-primary {
+    @apply bg-primary-500 hover:bg-primary-400 text-white font-display font-semibold px-6 py-3 rounded-xl transition-all duration-300 shadow-lg shadow-primary-500/20 hover:shadow-primary-500/40 hover:scale-[1.02] active:scale-[0.98];
+  }
+
+  .btn-ghost {
+    @apply bg-transparent border border-primary-500/30 hover:border-primary-400 text-primary-400 hover:text-primary-300 font-display font-medium px-6 py-3 rounded-xl transition-all duration-300 hover:bg-primary-500/10;
+  }
+
+  .nav-item {
+    @apply flex items-center gap-3 px-4 py-3 rounded-xl cursor-pointer transition-all duration-200  relative;
+  } 
+
+  .nav-item-active {
+    @apply bg-primary-500/20 text-primary-400 border-l-2 border-primary-500;
+  }
+
+  .nav-item-inactive {
+    @apply text-gray-400 hover:text-white hover:bg-primary-400/50;
+  }
+
+  /* Dark mode specific */
+  .dark .input-field {
+    @apply bg-dark-700 border border-primary-800/50 text-white placeholder-gray-500 focus:border-primary-500 focus:ring-2 focus:ring-primary-500/20 rounded-xl px-4 py-3 w-full outline-none transition-all duration-200;
+  }
+
+  /* Light mode specific */
+  .input-field {
+    @apply bg-white border border-primary-200 text-gray-800 placeholder-gray-400 focus:border-primary-500 focus:ring-2 focus:ring-primary-500/20 rounded-xl px-4 py-3 w-full outline-none transition-all duration-200;
+  }
+
+  .stat-card {
+    @apply p-6 rounded-2xl border transition-all duration-300 hover:scale-[1.02];
+  }
+
+  .dark .stat-card {
+    @apply bg-dark-700/60 border-primary-800/30 hover:border-primary-600/50;
+  }
+
+  .stat-card:not(.dark .stat-card) {
+    @apply bg-white border-primary-100 shadow-sm hover:shadow-md;
+  }
+}
+
+/* Gradient mesh background */
+.bg-mesh-dark {
+  background-color: #0a0a0f;
+  background-image:
+    radial-gradient(ellipse at 20% 50%,
+      rgba(51, 102, 204, 0.08) 0%,
+      transparent 50%),
+    radial-gradient(ellipse at 80% 20%,
+      rgba(33, 65, 131, 0.06) 0%,
+      transparent 50%),
+    radial-gradient(ellipse at 50% 80%,
+      rgba(5, 10, 20, 0.8) 0%,
+      transparent 50%);
+}
+
+.bg-mesh-light {
+  background-color: #f8faff;
+  background-image:
+    radial-gradient(ellipse at 20% 50%,
+      rgba(51, 102, 204, 0.06) 0%,
+      transparent 50%),
+    radial-gradient(ellipse at 80% 20%,
+      rgba(198, 212, 241, 0.4) 0%,
+      transparent 50%),
+    radial-gradient(ellipse at 50% 80%,
+      rgba(235, 240, 250, 0.8) 0%,
+      transparent 50%);
+}
+
+/* Grid lines decoration */
+.grid-lines {
+  background-image:
+    linear-gradient(rgba(51, 102, 204, 0.075) 8px, transparent 8px),
+    linear-gradient(90deg, rgba(51, 102, 204, 0.075) 8px, transparent 8px);
+  background-size: 50px 50px;
+}
+
+/* Glow effects */
+.glow-blue {
+  box-shadow:
+    0 0 30px rgba(51, 102, 204, 0.3),
+    0 0 60px rgba(51, 102, 204, 0.1);
+}
+
+/* Noise texture overlay */
+.noise::after {
+  content: "";
+  position: fixed;
+  inset: 0;
+  background-image: url("data:image/svg+xml,%3Csvg viewBox='0 0 256 256' xmlns='http://www.w3.org/2000/svg'%3E%3Cfilter id='noise'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.9' numOctaves='4' stitchTiles='stitch'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23noise)' opacity='0.03'/%3E%3C/svg%3E");
+  pointer-events: none;
+  opacity: 0.04;
+  z-index: 0;
+}
