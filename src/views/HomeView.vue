@@ -11,14 +11,6 @@
           {{ formattedDate }} · Todo en orden en el panel
         </p>
       </div>
-
-      <!-- Quick action -->
-      <!-- <button class="btn-primary hidden sm:flex items-center gap-2 text-sm">
-        <svg class="w-4 h-4" fill="none" stroke="currentColor" viewBox="0 0 24 24">
-          <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M12 4v16m8-8H4" />
-        </svg>
-        Nuevo proyecto
-      </button> -->
     </div>
 
     <!-- Stats Grid -->
@@ -28,9 +20,9 @@
           ? 'bg-dark-700/60 border-primary-900/30 hover:border-primary-700/50'
           : 'bg-white border-primary-100 shadow-sm hover:shadow-md hover:border-primary-200',
         `animation-delay-${i}`
-      ]" style="animation: fadeUp 0.6s ease-out forwards;" :style="{ animationDelay: `${i * 0.1}s`, opacity: 0 }"> -->
-        <!-- Icon -->
-        <!-- <div class="flex items-center justify-between mb-4">
+      ]" style="animation: fadeUp 0.6s ease-out forwards;" :style="{ animationDelay: `${i * 0.1}s`, opacity: 0 }">
+        
+        <div class="flex items-center justify-between mb-4">
           <div class="w-10 h-10 rounded-xl flex items-center justify-center" :class="stat.iconBg">
             <span v-html="stat.iconSvg" class="w-5 h-5" :class="stat.iconColor" />
           </div>
@@ -39,10 +31,10 @@
             : 'text-red-400 bg-red-400/10'">
             {{ stat.trend > 0 ? '+' : '' }}{{ stat.trend }}%
           </span>
-        </div> -->
+        </div>
 
-        <!-- Value -->
-<!--         <div>
+        
+        <div>
           <p class="font-display font-bold text-2xl mb-1"
             :class="themeStore.isDark ? 'text-white' : 'text-primary-900'">
             {{ stat.value }}
@@ -52,13 +44,11 @@
           </p>
         </div>
       </div>
-    </div> -->
+    </div>  -->
 
     <!-- Middle grid: Activity + Quick stats -->
-    <!-- <div class="grid grid-cols-1 lg:grid-cols-3 gap-6"> -->
-
-      <!-- Recent activity -->
-      <!-- <div class="lg:col-span-2 rounded-2xl border p-6" :class="themeStore.isDark
+    <div class="grid grid-cols-1 lg:grid-cols-3 gap-6">
+      <!-- S
         ? 'bg-dark-700/40 border-primary-900/30'
         : 'bg-white border-primary-100 shadow-sm'">
 
@@ -71,13 +61,11 @@
             Ver todo →
           </button>
         </div>
-
         <div class="space-y-4">
           <div v-for="(activity, i) in recentActivity" :key="i"
             class="flex items-start gap-4 pb-4 last:pb-0 border-b last:border-b-0"
-            :class="themeStore.isDark ? 'border-primary-900/20' : 'border-primary-50'"> -->
-            <!-- Avatar/Icon -->
-            <!-- <div class="w-9 h-9 rounded-xl flex items-center justify-center flex-shrink-0 text-sm"
+            :class="themeStore.isDark ? 'border-primary-900/20' : 'border-primary-50'">
+            <div class="w-9 h-9 rounded-xl flex items-center justify-center flex-shrink-0 text-sm"
               :class="activity.iconBg">
               {{ activity.emoji }}
             </div>
@@ -100,7 +88,7 @@
       </div> -->
 
       <!-- Sidebar stats -->
-      <!-- <div class="space-y-4"> -->
+      <div class="space-y-4">
 
         <!-- Tech stack card -->
         <!-- <div class="rounded-2xl border p-6" :class="themeStore.isDark
@@ -152,9 +140,11 @@
               </span>
             </div>
           </div>
-        </div>
+        </div> -->
+
       </div>
-    </div> -->
+
+    </div>
 
   </div>
 </template>

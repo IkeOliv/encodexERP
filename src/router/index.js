@@ -29,7 +29,7 @@ const routes = [
       {
         path: 'clientes',
         name: 'Clients',
-        component: () => import('@/views/PlaceholderView.vue'),
+        component: () => import('@/views/ClientesView.vue'),
         meta: { title: 'Clientes', icon: 'users' }
       },
       {
