@@ -1,6 +1,5 @@
 <template>
     <div class="encodex-table-wrapper">
-
         <!-- ══ TOOLBAR ══ -->
         <div class="table-toolbar">
             <div class="flex items-center gap-3 min-w-0">
@@ -16,10 +15,10 @@
             <div class="toolbar-actions">
                 <!-- Search — full width on mobile -->
                 <div class="search-wrapper" :class="{ 'search-focused': searchFocused }">
-                    <icon name="Search"  class="search-icon" />
+                    <icon name="Search" class="search-icon" />
                     <input v-model="search" type="text" placeholder="Buscar..." class="search-input"
                         @focus="searchFocused = true" @blur="searchFocused = false" />
-                    <icon v-if="search" name="CircleX" @click="search = ''"  class="search-clear" />
+                    <icon v-if="search" name="CircleX" @click="search = ''" class="search-clear" />
                 </div>
 
                 <!-- Per page — hidden on mobile -->
@@ -34,7 +33,7 @@
         </div>
 
         <!-- ══ DESKTOP TABLE (md+) ══ -->
-        <div class="table-container hidden md:block">
+        <div class="table-container hidden md:block" :class="{ 'table-full': isFull }">
             <table class="data-table">
                 <thead class="sticky top-0 z-10">
                     <tr>
@@ -43,7 +42,7 @@
                                 :class="{ 'checkbox-checked': allSelected, 'checkbox-indeterminate': someSelected }"
                                 @click="toggleSelectAll">
                                 <icon v-if="allSelected" name="Check" class="w-3 h-3 text-white" />
-                                <icon v-else-if="someSelected" name="Check"  class="w-3 h-3 text-white"/>
+                                <icon v-else-if="someSelected" name="Check" class="w-3 h-3 text-white" />
                             </div>
                         </th>
 
@@ -55,7 +54,7 @@
                                 :class="col.align === 'right' ? 'justify-end' : col.align === 'center' ? 'justify-center' : 'justify-start'">
                                 <span>{{ col.label }}</span>
                                 <span v-if="col.sortable !== false" class="sort-icons">
-                                    <icon name="ArrowUpDown" class="w-3 h-3"/>
+                                    <icon name="ArrowUpDown" class="w-3 h-3" />
                                 </span>
                             </div>
                         </th>
@@ -68,27 +67,40 @@
 
                 <tbody>
                     <!-- Empty state -->
-                    <tr v-if="paginatedData.length === 0">
+                    <tr v-if="loading">
+                        <td :colspan="totalCols" class="empty-cell h-[60vh]">
+                            <div class="empty-state">
+                                <div class="empty-icon">
+                                    <icon name="LoaderCircle" :size="40" class=" animate-spin" />
+                                </div>
+                                <p class="empty-title">Cargando informacíon...</p>
+                                <p class="empty-sub">Espere un momento mistras cargamos la informacion</p>
+                            </div>
+                        </td>
+                    </tr>
+
+                    <tr v-else-if="paginatedData.length === 0">
                         <td :colspan="totalCols" class="empty-cell">
                             <div class="empty-state">
                                 <div class="empty-icon">
-                                    <icon name="Frown" class="w-9 h-8"/>
+                                    <icon name="Frown" class="w-9 h-8 " />
                                 </div>
                                 <p class="empty-title">Sin resultados</p>
-                                <p class="empty-sub">{{ search ? `No se encontró "${search}"` : 'No hay datosdisponibles' }}</p>
-                                <button v-if="search" @click="search = ''" class="empty-clear-btn">Limpiar búsqueda</button>
+                                <p class="empty-sub">{{ search ? `No se encontró "${search}"` : 'No hay datos disponibles' }}</p>
+                                <button v-if="search" @click="search = ''" class="empty-clear-btn">Limpiar
+                                    búsqueda</button>
                             </div>
                         </td>
                     </tr>
 
                     <!-- Rows -->
-                    <tr v-for="(row, rowIndex) in paginatedData" :key="rowIndex" class="table-row"
+                    <tr v-for="(row, rowIndex) in paginatedData" :key="rowIndex" class="table-row" v-if="!loading"
                         :class="{ 'row-selected': selectedRows.includes(row), 'row-clickable': rowClickable }"
                         @click="rowClickable && $emit('rowClick', row)">
                         <td v-if="selectable" class="td-check">
                             <div class="checkbox" :class="{ 'checkbox-checked': selectedRows.includes(row) }"
                                 @click.stop="toggleRow(row)">
-                                <icon name="Check" v-if="selectedRows.includes(row)" class="w-3 h-3 text-white"/>
+                                <icon name="Check" v-if="selectedRows.includes(row)" class="w-3 h-3 text-white" />
                             </div>
                         </td>
 
@@ -119,7 +131,7 @@
                                 </template>
                                 <template v-else>
                                     <span class="td-text" :title="String(row[col.key] ?? '')">{{ row[col.key] ?? '—'
-                                        }}</span>
+                                    }}</span>
                                 </template>
                             </slot>
                         </td>
@@ -140,7 +152,7 @@
             <div v-if="paginatedData.length === 0" class="empty-cell">
                 <div class="empty-state">
                     <div class="empty-icon">
-                        <icon name="Frown" class="w-9 h-8"/>
+                        <icon name="Frown" class="w-9 h-8" />
                     </div>
                     <p class="empty-title">Sin resultados</p>
                     <p class="empty-sub">{{ search ? `No se encontró "${search}"` : 'No hay datos disponibles' }}</p>
@@ -157,7 +169,7 @@
                     <div class="flex items-center gap-3 min-w-0 flex-1">
                         <div v-if="selectable" class="checkbox flex-shrink-0"
                             :class="{ 'checkbox-checked': selectedRows.includes(row) }" @click.stop="toggleRow(row)">
-                            <icon name="Check" v-if="selectedRows.includes(row)" class="w-3 h-3 text-white"/>
+                            <icon name="Check" v-if="selectedRows.includes(row)" class="w-3 h-3 text-white" />
                         </div>
                         <div class="min-w-0 flex-1">
                             <slot :name="`cell-${columns[0].key}`" :row="row" :value="row[columns[0].key]"
@@ -208,18 +220,19 @@
                     <button @click="selectedRows = []" class="selection-clear">Limpiar</button>
                 </span>
                 <span v-else class="footer-info">
-                    Mostrando <strong>{{ rangeStart }}–{{ rangeEnd }}</strong> de <strong>{{ filteredData.length }}</strong>
+                    Mostrando <strong>{{ rangeStart }}–{{ rangeEnd }}</strong> de <strong>{{ filteredData.length
+                        }}</strong>
                 </span>
             </div>
 
             <div class="pagination">
                 <!-- First — desktop only -->
                 <button class="page-btn hidden sm:flex" :disabled="currentPage === 1" @click="currentPage = 1">
-                    <icon name="ChevronsLeft" class="w-3.5 h-3.5"/>
+                    <icon name="ChevronsLeft" class="w-3.5 h-3.5" />
                 </button>
 
                 <button class="page-btn" :disabled="currentPage === 1" @click="currentPage--">
-                    <icon name="ChevronLeft" class="w-3.5 h-3.5"/>
+                    <icon name="ChevronLeft" class="w-3.5 h-3.5" />
                 </button>
 
                 <!-- Mobile: simple X / Y -->
@@ -235,13 +248,13 @@
                 </template>
 
                 <button class="page-btn" :disabled="currentPage === totalPages" @click="currentPage++">
-                    <icon name="ChevronRight" class="w-3.5 h-3.5"/>
+                    <icon name="ChevronRight" class="w-3.5 h-3.5" />
                 </button>
 
                 <!-- Last — desktop only -->
                 <button class="page-btn hidden sm:flex" :disabled="currentPage === totalPages"
                     @click="currentPage = totalPages">
-                    <icon name="ChevronsRight" class="w-3.5 h-3.5"/>
+                    <icon name="ChevronsRight" class="w-3.5 h-3.5" />
                 </button>
             </div>
         </div>
@@ -256,7 +269,9 @@ import Icon from '../Icon.vue'
 const props = defineProps({
     title: { type: String, default: '' },
     data: { type: Array, required: true, default: () => [] },
+    loading: { type: Boolean, required: true, default: false },
     columns: { type: Array, required: true, default: () => [] },
+    isFull:  { type: Boolean, default: false },
     selectable: { type: Boolean, default: false },
     rowClickable: { type: Boolean, default: false },
     defaultPerPage: { type: Number, default: 10 },

@@ -17,32 +17,38 @@ const routes = [
         path: '',
         name: 'Home',
         component: () => import('@/views/HomeView.vue'),
-        meta: { title: 'Dashboard', icon: 'home' }
+        meta: { title: 'Dashboard', icon: 'Home' }
       },
       // Futuras rutas
       {
         path: 'proyectos',
         name: 'Projects',
         component: () => import('@/views/PlaceholderView.vue'),
-        meta: { title: 'Proyectos', icon: 'folder' }
+        meta: { title: 'Proyectos', icon: 'FolderGit2' }
       },
       {
         path: 'clientes',
         name: 'Clients',
-        component: () => import('@/views/ClientesView.vue'),
-        meta: { title: 'Clientes', icon: 'users' }
+        component: () => import('@/views/clientes/ClientesView.vue'),
+        meta: { title: 'Clientes', icon: 'UsersRound' }
       },
+      {
+        path: 'clientes/:id',
+        name: 'DetalleCliente',
+        component: () => import('@/views/clientes/DetalleClienteView.vue'),
+        meta: { title: 'Detalle cliente', icon: 'UserCog' }
+      }, 
       {
         path: 'servicios',
         name: 'Services',
         component: () => import('@/views/PlaceholderView.vue'),
-        meta: { title: 'Servicios', icon: 'settings' }
+        meta: { title: 'Servicios', icon: 'Cog' }
       },
       {
         path: 'reportes',
         name: 'Reports',
         component: () => import('@/views/PlaceholderView.vue'),
-        meta: { title: 'Reportes', icon: 'chart' }
+        meta: { title: 'Reportes', icon: 'FileSpreadsheet' }
       }
     ]
   },

@@ -43,27 +43,19 @@
 
                         <!-- ══ FOOTER ══ -->
                         <div v-if="$slots.footer || showDefaultFooter" class="modal-footer">
-                            <slot name="footer">
-                                <!-- Default footer buttons -->
-                                <div class="flex items-center justify-end gap-3">
-                                    <button v-if="cancelText" @click="cancel" class="btn-ghost text-sm py-2 px-5">
-                                        {{ cancelText }}
-                                    </button>
-                                    <button v-if="confirmText" @click="confirm" class="btn-confirm text-sm py-2 px-5"
-                                        :class="confirmBtnClass" :disabled="confirmLoading">
-                                        <svg v-if="confirmLoading" class="w-4 h-4 animate-spin" fill="none"
-                                            viewBox="0 0 24 24">
-                                            <circle class="opacity-25" cx="12" cy="12" r="10" stroke="currentColor"
-                                                stroke-width="4" />
-                                            <path class="opacity-75" fill="currentColor"
-                                                d="M4 12a8 8 0 018-8V0C5.373 0 0 5.373 0 12h4z" />
-                                        </svg>
-                                        {{ confirmText }}
-                                    </button>
-                                </div>
-                            </slot>
+                            <!-- Default footer buttons -->
+                            <div class="flex items-center justify-end gap-3">
+                                <button v-if="cancelText" @click="cancel" class="btn-ghost text-sm py-2 px-5">
+                                    {{ cancelText }}
+                                </button>
+                                <button v-if="confirmText" @click="confirm" class="btn-confirm text-sm py-2 px-5"
+                                    :class="confirmBtnClass" :disabled="confirmLoading">
+                                    <Icon name="LoaderCircle" v-if="confirmLoading" class="w-4 h-4 animate-spin"/>
+                                    {{ confirmText }}
+                                </button>
+                                <slot name="footer" />
+                            </div>
                         </div>
-
                     </div>
                 </Transition>
             </div>
@@ -73,6 +65,7 @@
 
 <script setup>
 import { computed, watch, onUnmounted, h } from 'vue'
+import Icon from '../Icon.vue'
 
 // ══ PROPS ══
 const props = defineProps({
@@ -237,6 +230,4 @@ function confirm() { emit('confirm') }
 function cancel() { emit('cancel'); close() }
 </script>
 
-<style scoped>
-
-</style>
+<style scoped></style>

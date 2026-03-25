@@ -8,5 +8,14 @@ export default defineConfig({
     alias: {
       '@': resolve(__dirname, 'src')
     }
+  },
+  server: {
+    proxy: {
+      '/api': {
+        target: 'https://api.encodex.com.mx',
+        changeOrigin: true,
+        secure: true
+      }
+    }
   }
 })

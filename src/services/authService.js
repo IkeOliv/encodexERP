@@ -1,33 +1,36 @@
 import api from './api'
 
 export const authService = {
+
+
+
   /**
    * Login con email y password
    * @param {{ email: string, password: string }} credentials
    */
   login(credentials) {
-    return api.post('/auth/login', credentials)
+    return api.post('/Login', credentials)
   },
 
   /**
    * Logout del usuario actual
    */
   logout() {
-    return api.post('/auth/logout')
+    return api.post('/api/logout')
   },
 
   /**
    * Obtener perfil del usuario autenticado
    */
   getProfile() {
-    return api.get('/auth/me')
+    return api.get('/api/me')
   },
 
   /**
    * Refrescar token JWT
    */
   refreshToken() {
-    return api.post('/auth/refresh')
+    return api.post('/api/refresh')
   },
 
   /**
@@ -35,7 +38,7 @@ export const authService = {
    * @param {{ email: string }} data
    */
   forgotPassword(data) {
-    return api.post('/auth/forgot-password', data)
+    return api.post('/api/forgot-password', data)
   },
 
   /**
@@ -43,6 +46,6 @@ export const authService = {
    * @param {{ token: string, password: string }} data
    */
   resetPassword(data) {
-    return api.post('/auth/reset-password', data)
+    return api.post('/api/reset-password', data)
   }
 }

@@ -2,7 +2,7 @@ import axios from 'axios'
 
 // Base API instance
 const api = axios.create({
-  baseURL: import.meta.env.VITE_API_URL || 'https://api.encodex.com.mx/v1',
+  baseURL: import.meta.env.VITE_API_URL || 'https://api.encodex.com.mx/api',
   timeout: 15000,
   headers: {
     'Content-Type': 'application/json',

@@ -1,5 +1,6 @@
 <template>
   <div class="min-h-screen flex" :class="themeStore.isDark ? 'bg-dark-900' : 'bg-gray-50'">
+    
 
     <!-- Overlay for mobile -->
     <div v-if="sidebarOpen && isMobile" @click="sidebarOpen = false"
@@ -7,7 +8,7 @@
 
     <!-- Sidebar -->
     <aside class="fixed top-0 left-0 h-full z-30 flex flex-col transition-all duration-300 ease-in-out" :class="[
-      sidebarCollapsed && !isMobile ? 'w-20' : 'w-64',
+      sidebarCollapsed && !isMobile ? 'w-20' : 'w-56',
       themeStore.isDark
         ? 'bg-dark-800 border-r border-primary-900/40'
         : 'bg-white border-r border-primary-100 shadow-xl shadow-primary-100/50',
@@ -19,10 +20,18 @@
           <Encodex v-show="!sidebarCollapsed || isMobile"
             class="text-xl md:text-2xl lg:text-3xl whitespace-nowrap overflow-hidden" />
         </transition>
+        <transition name="fade-text" >
+          <p class="font-display font-bold text-base md:text-lg lg:text-xl whitespace-nowrap overflow-hidden" v-show="sidebarCollapsed ">
+            <span class="text-orange-400">&lt;</span>
+            <span class="text-sky-500">E</span>
+            <span class="text-red-400">/&gt;</span>
+          </p>
+        </transition>
+
       </div>
 
       <!-- Navigation -->
-      <nav class="flex-1 px-3 py-4 space-y-1 overflow-y-auto">
+      <nav class="flex-1 px-3 py-2 space-y-1 overflow-y-auto">
         <p v-show="!sidebarCollapsed || isMobile"
           class="text-xs font-display font-semibold uppercase tracking-widest mb-3 px-3"
           :class="themeStore.isDark ? 'text-gray-600' : 'text-gray-400'">
@@ -42,16 +51,7 @@
             v-show="!sidebarCollapsed || isMobile" />
         </RouterLink>
 
-        <!-- Separator -->
-        <div class="border-t my-4 mx-2" :class="themeStore.isDark ? 'border-primary-900/40' : 'border-primary-100'" />
-
-        <p v-show="!sidebarCollapsed || isMobile"
-          class="text-xs font-display font-semibold uppercase tracking-widest mb-3 px-3"
-          :class="themeStore.isDark ? 'text-gray-600' : 'text-gray-400'">
-          Sistema
-        </p>
-
-        <button @click="handleLogout" class="nav-item nav-item-inactive w-full text-left"
+        <button @click="handleLogout" class="nav-item nav-item-inactive w-full text-left btn-ghost"
           :title="sidebarCollapsed && !isMobile ? 'Cerrar sesión' : ''">
           <LogOut class="w-5 h-5 flex-shrink-0" />
           <span v-show="!sidebarCollapsed || isMobile" class="font-display font-medium text-sm whitespace-nowrap">
@@ -63,7 +63,7 @@
       <!-- User profile -->
       <div class="p-3 border-t flex-shrink-0"
         :class="themeStore.isDark ? 'border-primary-900/40' : 'border-primary-100'">
-        <div class="flex items-center gap-3 px-2 py-2 rounded-xl"
+        <div class="flex items-center justify-center gap-3 px-2 py-2 rounded-xl"
           :class="themeStore.isDark ? 'bg-dark-700/50' : 'bg-primary-50'">
           <!-- Avatar -->
           <div
@@ -85,7 +85,7 @@
       </div>
 
       <!-- Collapse button (desktop only) -->
-      <!-- <button v-if="!isMobile" @click="sidebarCollapsed = !sidebarCollapsed"
+      <button v-if="!isMobile" @click="sidebarCollapsed = !sidebarCollapsed"
         class="absolute -right-3 top-20 w-6 h-6 rounded-full border flex items-center justify-center transition-all duration-200 z-10"
         :class="themeStore.isDark
           ? 'bg-dark-800 border-primary-800/50 text-gray-400 hover:text-primary-400 hover:border-primary-500/50'
@@ -94,12 +94,12 @@
           stroke="currentColor" viewBox="0 0 24 24">
           <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M15 19l-7-7 7-7" />
         </svg>
-      </button> -->
+      </button>
     </aside>
 
     <!-- Main content -->
     <div class="flex-1 flex flex-col min-h-screen transition-all duration-300"
-      :class="isMobile ? 'ml-0' : (sidebarCollapsed ? 'ml-20' : 'ml-64')">
+      :class="isMobile ? 'ml-0' : (sidebarCollapsed ? 'ml-20' : 'ml-56')">
       <!-- Top bar -->
       <header
         class="h-16 flex items-center justify-between px-6 border-b flex-shrink-0 sticky top-0 z-10 backdrop-blur-md"
@@ -117,14 +117,15 @@
 
         <!-- Page title -->
         <div class="flex items-center gap-2">
-          <span class="font-display font-semibold text-sm"
-            :class="themeStore.isDark ? 'text-gray-400' : 'text-gray-500'">
+          <span class="font-display font-semibold text-sm flex":class="themeStore.isDark ? 'text-gray-400' : 'text-gray-500'">
+            <Icon name="House" class="h-4 w-4 mr-1.5"/>
             Panel
           </span>
           <span :class="themeStore.isDark ? 'text-gray-600' : 'text-gray-300'">/</span>
-          <span class="font-display font-semibold text-sm"
+          <span class="font-display font-semibold text-sm flex"
             :class="themeStore.isDark ? 'text-white' : 'text-primary-900'">
-            {{ currentPageTitle }}
+            <Icon :name="route.meta.icon" class="h-4 w-4 mr-1.5" />
+            {{ route.meta.title }}
           </span>
         </div>
 
@@ -133,10 +134,7 @@
           <!-- Notifications -->
           <button class="relative p-2 rounded-lg transition-colors"
             :class="themeStore.isDark ? 'text-gray-400 hover:text-white hover:bg-dark-700' : 'text-gray-500 hover:text-primary-700 hover:bg-primary-50'">
-            <svg class="w-5 h-5" fill="none" stroke="currentColor" viewBox="0 0 24 24">
-              <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2"
-                d="M15 17h5l-1.405-1.405A2.032 2.032 0 0118 14.158V11a6.002 6.002 0 00-4-5.659V5a2 2 0 10-4 0v.341C7.67 6.165 6 8.388 6 11v3.159c0 .538-.214 1.055-.595 1.436L4 17h5m6 0v1a3 3 0 11-6 0v-1m6 0H9" />
-            </svg>
+            <Icon name="Bell"  class="w-5 h-5"/>
             <span class="absolute top-1.5 right-1.5 w-2 h-2 bg-primary-500 rounded-full" />
           </button>
 
@@ -162,7 +160,7 @@ import { useAuthStore } from '@/stores/authStore'
 import { useThemeStore } from '@/stores/themeStore'
 import ThemeToggle from '@/components/ThemeToggle.vue'
 import Encodex from '../components/ui/encodex.vue'
-import { Home, Folder, Users, Settings, BarChart2, LogOut } from 'lucide-vue-next'
+import { LogOut } from 'lucide-vue-next'
 import Icon from '../components/Icon.vue'
 
 const navItems = [
@@ -170,7 +168,7 @@ const navItems = [
   { name: 'Usuarios', to: '/proyectos', label: 'Configuarcion', icon: 'Settings' },
   { name: 'clients', to: '/clientes', label: 'Clientes', icon: 'Users' },
   { name: 'services', to: '/servicios', label: 'Servicios', icon: 'Folder' },
-  { name: 'reports', to: '/reportes', label: 'Reportes', icon: 'BarChart2' }, 
+  { name: 'reports', to: '/reportes', label: 'Reportes', icon: 'BarChart2' },
 ]
 
 const route = useRoute()
@@ -182,11 +180,6 @@ const sidebarCollapsed = ref(false)
 const sidebarOpen = ref(false)
 const windowWidth = ref(window.innerWidth)
 const isMobile = computed(() => windowWidth.value < 1024)
-
-const currentPageTitle = computed(() => {
-  const matched = navItems.find(item => item.to === route.path)
-  return matched?.label || 'Panel'
-})
 
 function isActive(path) {
   if (path === '/') return route.path === '/'

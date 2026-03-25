@@ -52,7 +52,7 @@
   }
 
   .nav-item {
-    @apply flex items-center gap-3 px-4 py-3 rounded-xl cursor-pointer transition-all duration-200 relative;
+    @apply flex items-center gap-3 px-4 py-1.5 rounded-md cursor-pointer transition-all duration-200 relative;
   }
 
   .nav-item-active {
@@ -170,10 +170,16 @@
   /* ════════════════ DESKTOP TABLE ════════════════ */
   .table-container {
     @apply overflow-x-auto;
-    height: calc(100vh - 280px);
+    @apply overflow-y-auto overflow-x-auto;
+    height: 325px;
     scrollbar-width: thin;
     scrollbar-color: theme('colors.primary.700') theme('colors.dark.700');
   }
+
+
+.table-container.table-full {
+  height: calc(100vh - 290px); /* altura dinámica cuando isFull = true */
+}
 
   /* Scrollbar para la tabla */
   .table-container::-webkit-scrollbar {
@@ -635,18 +641,143 @@
     @apply dark:border-l dark:border-t dark:border-primary-800/40;
   }
 
+  /* ════════════════════════════════════
+   BASE CARD
+════════════════════════════════════ */
+  .card {
+    @apply flex flex-col rounded-2xl border transition-all duration-200 overflow-hidden;
+  }
+
+  /* ── Variantes ── */
+  .card-default {
+    @apply dark:bg-dark-800 dark:border-primary-900/40;
+    @apply bg-white border-gray-100 shadow-sm;
+  }
+
+  .card-primary {
+    @apply bg-primary-600 border-primary-500/50;
+    box-shadow: 0 4px 24px rgba(51, 102, 204, 0.25);
+  }
+
+  .card-success {
+    @apply dark:bg-emerald-950/40 dark:border-emerald-800/40;
+    @apply bg-emerald-50 border-emerald-200;
+  }
+
+  .card-warning {
+    @apply dark:bg-amber-950/40 dark:border-amber-800/40;
+    @apply bg-amber-50 border-amber-200;
+  }
+
+  .card-danger {
+    @apply dark:bg-red-950/40 dark:border-red-800/40;
+    @apply bg-red-50 border-red-200;
+  }
+
+  .card-ghost {
+    @apply dark:bg-transparent dark:border-primary-900/20;
+    @apply bg-gray-50/50 border-gray-100;
+  }
+
+  /* ── Hoverable ── */
+    /* .card-hoverable {
+      @apply cursor-pointer;
+    } */
+
+  .card-hoverable:hover {
+    @apply -translate-y-0.5;
+    @apply dark:border-primary-700/50 border-primary-200;
+    box-shadow: 0 8px 30px rgba(0, 0, 0, 0.12), 0 0 0 1px rgba(51, 102, 204, 0.08);
+  }
+
+  /* ── Flat ── */
+  .card-flat {
+    @apply border-0 shadow-none !important;
+  }
+
+  /* ════════════════════════════════════
+   HEADER
+════════════════════════════════════ */
+  .card-header {
+    @apply px-5 py-2.5 flex-shrink-0;
+  }
+
+  .card-header-border {
+    @apply border-b dark:border-primary-700/30 border-gray-100;
+  }
+
+  .card-icon {
+    @apply w-8 h-8 rounded-lg flex items-center justify-center flex-shrink-0;
+  }
+
+  .card-title {
+    @apply font-display font-bold text-base leading-tight truncate;
+    @apply dark:text-white text-gray-900;
+  }
+
+  /* variant primary: texto claro */
+  .card-primary .card-title {
+    @apply text-white;
+  }
+
+  .card-subtitle {
+    @apply text-xs mt-0.5 dark:text-gray-400 text-gray-500;
+  }
+
+  .card-primary .card-subtitle {
+    @apply text-primary-200;
+  }
+
+  /* ════════════════════════════════════
+   BODY
+════════════════════════════════════ */
+  .card-body {
+    @apply flex-1;
+  }
+
+  /* Padding aplicado al body según prop -->
+   Se aplica la clase en el wrapper (no en card-body directamente)
+   para que 'none' funcione con tablas o imágenes flush */
+  .card-padding-sm .card-body {
+    @apply px-4 py-3;
+  }
+
+  .card-padding-md .card-body {
+    @apply px-5 py-4;
+  }
+
+  .card-padding-lg .card-body {
+    @apply px-6 py-6;
+  }
+
+  /* ════════════════════════════════════
+   FOOTER
+════════════════════════════════════ */
+  .card-footer {
+    @apply px-5 py-3.5 flex-shrink-0;
+    @apply dark:bg-dark-800/60 bg-gray-50/60;
+  }
+
+  .card-footer-border {
+    @apply border-t dark:border-primary-700/30 border-gray-100;
+  }
+
+  .card-primary .card-footer {
+    @apply bg-primary-700/30 border-primary-500/30;
+  }
+
 }
 
 /* Transición */
 .tooltip-fade-enter-active,
 .tooltip-fade-leave-active {
-    transition: opacity 0.12s ease, transform 0.12s ease;
+  transition: opacity 0.12s ease, transform 0.12s ease;
 }
 
 .tooltip-fade-enter-from,
 .tooltip-fade-leave-to {
-    opacity: 0;
-    transform: scale(0.92);
+  opacity: 0;
+  transform: scale(0.92);
 }
 
 /* ════════════════════════════════════════

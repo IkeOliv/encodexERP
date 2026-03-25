@@ -21,12 +21,14 @@ export const useAuthStore = defineStore('auth', () => {
 
     try {
       // TODO: Connect to real API via authService
-      // const response = await authService.login(credentials)
-      // token.value = response.data.token
-      // user.value = response.data.user
+      const response = await authService.login(credentials)
+      //console.log(response)
+
+      token.value = response.data.access_token
+      //user.value = response.data.user
 
       // Mock login (remove when API is ready)
-      await new Promise(resolve => setTimeout(resolve, 1200))
+      //await new Promise(resolve => setTimeout(resolve, 1200))
 
       if (credentials.email && credentials.password) {
         const mockUser = {
@@ -36,17 +38,17 @@ export const useAuthStore = defineStore('auth', () => {
           role: 'superadmin',
           avatar: null
         }
-        const mockToken = 'mock_jwt_token_' + Date.now()
+        //const mockToken = 'mock_jwt_token_' + Date.now()
 
-        token.value = mockToken
+        //token.value = mockToken
         user.value = mockUser
-        localStorage.setItem('encodex_token', mockToken)
+        localStorage.setItem('encodex_token', token.value)
         localStorage.setItem('encodex_user', JSON.stringify(mockUser))
 
         return { success: true }
       } else {
         throw new Error('Credenciales inválidas')
-      }
+      } 
     } catch (err) {
       error.value = err.message || 'Error al iniciar sesión'
       return { success: false, error: error.value }

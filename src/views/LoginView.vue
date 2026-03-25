@@ -154,9 +154,10 @@ const themeStore = useThemeStore()
 const showPassword = ref(false)
 
 const form = reactive({
-  email: 'email@email.com',
-  password: 'password',
-  remember: false
+  email: 'ike',
+  password: '1234',
+  remember: false,
+  origin: "web",
 })
 
 const errors = reactive({
@@ -198,7 +199,7 @@ function clearFieldError(field) {
 }
 
 async function handleLogin() {
-  if (!validate()) return
+  //if (!validate()) return
 
   const result = await authStore.login({
     email: form.email,
