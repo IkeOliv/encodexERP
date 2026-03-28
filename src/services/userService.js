@@ -11,15 +11,15 @@ export const userService = {
         return api.post(RESOURCE, request)
     },
 
-    find(id){
-        return api.get(`${RESOURCE}/${id}`)
+    find(uuid){
+        return api.get(`${RESOURCE}/${uuid}`)
     },
 
-    update(id, request){
-        return api.put(`${RESOURCE}/${id}`, request)
+    update( request){
+        return api.put(RESOURCE, request)
     },
 
-    delete(id){
-        return api.delete(`${RESOURCE}/${id}`)
+    delete(uuid){
+        return api.delete(`${RESOURCE}/${uuid}`)
     },
 }

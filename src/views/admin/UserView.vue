@@ -17,7 +17,7 @@
                 <BtnOutline text="Exportar" icon="BookDown" />
             </template>
 
-            <!-- Slot: acciones por fila -->
+            <!-- Slot: acciones  -->
             <template #rowActions="{ row }">
                 <BtnTabla @click.stop="editRow(row)"   icon="FilePenLine" tooltip="Editar"  type="blue" />
                 <BtnTabla @click.stop="deleteRow(row)" icon="Eraser"      tooltip="Eliminar"  type="rose" />
@@ -31,30 +31,37 @@
         </Modal>
 
         <!-- Modal para Editar  -->
-        <Modal v-model="showEdit" title="Editar cliente" subtitle="Aqui puede editar los datos generales" size="xl" confirm-text="Sí, guardar" >
-            
+        <Modal v-model="showEdit" title="Editar usuario" subtitle="Aqui puede editar los datos generales" size="xl" :cancel-text="null">
+            <UpdateUserModal :user="selectedUser" @submit="showEdit = false" />
         </Modal>
 
         <!-- Modal para eliminar  -->
-        <Modal v-model="showDelete" title="Eliminar cliente" subtitle="Esta acción no se puede deshacer" variant="danger" confirm-text="Sí, eliminar" 
-            @confirm="">
-            ¿Estás seguro de que deseas eliminar a <strong>Cliente</strong>?
+        <Modal v-model="showDelete" title="Eliminar usuario" subtitle="Esta acción no se puede deshacer" variant="danger" confirm-text="Sí, eliminar" 
+            @confirm="async () => {await userStore.handleDeleteUser(selectedUser.uuid), showDelete = false} ">
+            ¿Estás seguro de que deseas eliminar el usuario <strong>{{ selectedUser.name }}{{ selectedUser.secondLastName }}{{ selectedUser.lastName }}</strong>?
         </Modal>
 
     </div>
 </template>
 
 <script setup>
+//Vue
+import { computed, onMounted, ref } from 'vue';
+//Store
 import { useThemeStore } from '@/stores/themeStore'
 import { useUserStore } from '../../stores/userStore';
-import { computed, onMounted, ref } from 'vue';
+//colums
+
+//Componentes
 import DataTable from '../../components/ui/DataTable.vue';
-import { userColums } from '../../layouts/colums/usuarioColums';
 import Btn from '../../components/ui/Btn.vue';
 import BtnOutline from '../../components/ui/BtnOutline.vue';
 import BtnTabla from '../../components/ui/BtnTabla.vue';
 import Modal from '../../components/ui/Modal.vue';
+//Modals 
 import CreateUserModal from '../../layouts/modals/users/CreateUserModal.vue';
+import UpdateUserModal from '../../layouts/modals/users/UpdateUserModal.vue';
+import { userColums } from '../../layouts/colums/usuarioColums';
 
 // Store
 const themeStore = useThemeStore();
@@ -68,12 +75,13 @@ const showDelete = ref(false);
 //State
 const users = computed(() => userStore.users);
 const isLoading = computed(() => userStore.isLoading);
-const selectedClient = ref(null);
-
+const selectedUser = ref(null);
+// Fuciones
 function createRow()    { showCreate.value = true }
-function editRow(row)   { showEdit.value = true }
-function deleteRow(row) { selectedClient.value = row,  showDelete.value = true }
+function editRow(row)   { selectedUser.value = row,  showEdit.value = true }
+function deleteRow(row) { selectedUser.value = row,  showDelete.value = true }
 
+//life hoocks
 onMounted(async () => {
     userStore.featchUsers()
 }) 

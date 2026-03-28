@@ -46,11 +46,11 @@ export const useUserStore = defineStore('userStore', () => {
         }
     }
 
-    async function featchUser (id) {
+    async function featchUser (uuid) {
         try {
             isLoading.value = true;
 
-            const { data } = await userService.find(id);
+            const { data } = await userService.find(uuid);
             user.value = data;
 
             return { success: true }
@@ -63,13 +63,14 @@ export const useUserStore = defineStore('userStore', () => {
         }
     }
 
-    async function handleupdateUser (id, request) {
+    async function handleUpdateUser (request) {
         try {
             isLoading.value = true;
 
-            const { data } = await userService.update(id, request);
+            const { data } = await userService.update(request);
             user.value = data;
-
+            push.success({title: 'Usuario actualizado', message: `Se actualizo de manera exitosa el usuario ${request.name}`})
+            await featchUsers();
             return { success: true }
         } catch (err) {
             error.value = err.message || 'Error al traer los Users';
@@ -80,11 +81,11 @@ export const useUserStore = defineStore('userStore', () => {
         }
     }
 
-    async function handleDeleteUser (id) {
+    async function handleDeleteUser (uuid) {
         try {
             isLoading.value = true;
 
-            await userService.delete(id);
+            await userService.delete(uuid);
             
             push.success({title: 'Cliente eliminado', message: `Se elimino de manera exitosa el cliente`})
             await featchUsers();
@@ -108,7 +109,7 @@ export const useUserStore = defineStore('userStore', () => {
         featchUsers,
         featchUser,
         handleCreateUser,
-        handleupdateUser,
+        handleUpdateUser,
         handleDeleteUser
     }
 

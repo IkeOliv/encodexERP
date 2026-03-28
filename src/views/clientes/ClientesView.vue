@@ -50,8 +50,8 @@
         </Modal>
 
         <!-- Modal para Editar  -->
-        <Modal v-model="showEdit" title="Editar cliente" subtitle="Aqui puede editar los datos generales" size="xl" confirm-text="Sí, guardar" >
-            
+        <Modal v-model="showEdit" title="Editar cliente" subtitle="Aqui puede editar los datos generales" size="xl" :cancel-text="null" >
+            <UpdateClienteModal :client="selectedClient" @submit="showEdit = false" />
         </Modal>
 
         <!-- Modal para eliminar  -->
@@ -75,6 +75,7 @@ import { useClientStore } from '@/stores/clientStore'
 import { clientColums } from '@/layouts/colums/clienteColums'
 import DataTable from '@/components/ui/DataTable.vue'
 import { useRouter } from 'vue-router'
+import UpdateClienteModal from '../../layouts/modals/cliente/UpdateClienteModal.vue'
 
 // Store
 const themeStore = useThemeStore();
@@ -93,7 +94,7 @@ const selectedClient = ref(null);
 
 
 function createCliente() { showCreate.value = true }
-function editRow(row) { showEdit.value = true }
+function editRow(row) { selectedClient.value = row, showEdit.value = true }
 function viewRow(row) { Router.push({name: 'DetalleCliente', params:{id: row.id}}) }
 function deleteRow(row) { selectedClient.value = row,  showDelete.value = true }
 

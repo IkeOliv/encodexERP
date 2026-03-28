@@ -15,8 +15,8 @@ export const clientService = {
         return api.get(`${RESOURCE}/${id}`)
     },
 
-    update(id, request){
-        return api.put(`${RESOURCE}/${id}`, request)
+    update(request){
+        return api.put(RESOURCE, request)
     },
 
     delete(id){

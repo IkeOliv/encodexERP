@@ -63,13 +63,15 @@ export const useClientStore = defineStore('clientStore', () => {
         }
     }
 
-    async function handleupdateClient (id, request) {
+    async function handleUpdateClient (request) {
         try {
             isLoading.value = true;
 
-            const { data } = await clientService.update(id, request);
-            clients.value = data;
+            const { data } = await clientService.update(request);
+            cliente.value = data;
 
+            push.success({title: 'Cliente actualizado', message: `Se actualizo de manera exitosa el cliente ${request.name}`})
+            await featchClientes()
             return { success: true }
         } catch (err) {
             error.value = err.message || 'Error al traer los clientes';
@@ -108,7 +110,7 @@ export const useClientStore = defineStore('clientStore', () => {
         featchClientes,
         featchCliente,
         handleCreateCliente,
-        handleupdateClient,
+        handleUpdateClient,
         handleDeleteClient
     }
 
