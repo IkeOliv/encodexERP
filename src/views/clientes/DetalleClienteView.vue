@@ -1,79 +1,83 @@
 <template>
     <div class="space-y-2 animate-fade-up mb-2">
-        <!-- Header -->
-        <div>
-            <h1 class="font-display text-3xl font-bold mb-1"
-                :class="themeStore.isDark ? 'text-white' : 'text-primary-900'">
-                {{ cliente.name }} <!-- <span class="badge badge-success">{{ format(cliente.creation, 'medium') }}</span> -->
-            </h1>
-            <p class="text-sm" :class="themeStore.isDark ? 'text-gray-400' : 'text-gray-500'">
-                Domicilio: {{ cliente.domicilio ?? 'SIN DEFINIR' }}
-            </p>
-        </div>
+        <LoadingComponent v-if="loading" v-model="loading" size="xl" :fullHeight="true" variant="spinner" full-height text="Conectando..." />
 
-        <div class="space-y-4">
-            <DataTable title="Lista de servicios " :data="mockServicios" :columns="servicioClienteColums"
-                :default-per-page="5" height="670px">
-                <template #actions>
-                    <button class="btn-primary text-sm py-1.5 px-3" @click="push.success('Guardado correctamente')">+
-                        Nuevo</button>
-                </template>
-                <template #rowActions>
-                    <BtnTabla icon="Eye" tooltip="Ver Servicio" type="green" />
-                </template>
-            </DataTable>
-
-            <DataTable title="Lista de contratos" :data="mockContratos" :columns="contratosClienteColumns"
-                :default-per-page="5" height="670px">
-                <template #actions>
-                    <button class="btn-primary text-sm py-1.5 px-3" @click="push.success('Guardado correctamente')">+
-                        Nuevo</button>
-                </template>
-
-                <template #rowActions>
-                    <BtnTabla icon="Eye" tooltip="Ver Contrato" type="green" />
-                </template>
-
-            </DataTable>
-
-            <div class="grid grid-cols-1 md:grid-cols-2 gap-3">
-
-                <DataTable title="Lista de dominios" :data="mockDominios" :columns="dominiosClienteColumns"
+        <template v-else>
+            <!-- Header -->
+            <div>
+                <h1 class="font-display text-3xl font-bold mb-1"
+                    :class="themeStore.isDark ? 'text-white' : 'text-primary-900'">
+                    {{ cliente.name }} <!-- <span class="badge badge-success">{{ format(cliente.creation, 'medium') }}</span> -->
+                </h1>
+                <p class="text-sm" :class="themeStore.isDark ? 'text-gray-400' : 'text-gray-500'">
+                    Domicilio: {{ cliente.domicilio ?? 'SIN DEFINIR' }}
+                </p>
+            </div>
+    
+            <div class="space-y-4">
+                <DataTable title="Lista de servicios " :data="mockServicios" :columns="servicioClienteColums"
                     :default-per-page="5" height="670px">
                     <template #actions>
-                        <button class="btn-primary text-sm py-1.5 px-3"
-                            @click="push.success('Guardado correctamente')">+ Nuevo</button>
+                        <button class="btn-primary text-sm py-1.5 px-3" @click="push.success('Guardado correctamente')">+
+                            Nuevo</button>
                     </template>
-
                     <template #rowActions>
-                        <BtnTabla icon="Eye" tooltip="Ver Dominio" type="green" />
+                        <BtnTabla icon="Eye" tooltip="Ver Servicio" type="green" />
                     </template>
-
                 </DataTable>
-
-                <DataTable title="Lista de contactos" :data="mockContactos" :columns="contactosClienteColumns"
+    
+                <DataTable title="Lista de contratos" :data="mockContratos" :columns="contratosClienteColumns"
                     :default-per-page="5" height="670px">
                     <template #actions>
-                        <button class="btn-primary text-sm py-1.5 px-3"
-                            @click="push.success('Guardado correctamente')">+ Nuevo</button>
+                        <button class="btn-primary text-sm py-1.5 px-3" @click="push.success('Guardado correctamente')">+
+                            Nuevo</button>
                     </template>
-
+    
                     <template #rowActions>
-                        <BtnTabla icon="Trash2" tooltip="Eliminar" type="red" />
+                        <BtnTabla icon="Eye" tooltip="Ver Contrato" type="green" />
                     </template>
-
+    
+                </DataTable>
+    
+                <div class="grid grid-cols-1 md:grid-cols-2 gap-3">
+    
+                    <DataTable title="Lista de dominios" :data="mockDominios" :columns="dominiosClienteColumns"
+                        :default-per-page="5" height="670px">
+                        <template #actions>
+                            <button class="btn-primary text-sm py-1.5 px-3"
+                                @click="push.success('Guardado correctamente')">+ Nuevo</button>
+                        </template>
+    
+                        <template #rowActions>
+                            <BtnTabla icon="Eye" tooltip="Ver Dominio" type="green" />
+                        </template>
+    
+                    </DataTable>
+    
+                    <DataTable title="Lista de contactos" :data="mockContactos" :columns="contactosClienteColumns"
+                        :default-per-page="5" height="670px">
+                        <template #actions>
+                            <button class="btn-primary text-sm py-1.5 px-3"
+                                @click="push.success('Guardado correctamente')">+ Nuevo</button>
+                        </template>
+    
+                        <template #rowActions>
+                            <BtnTabla icon="Trash2" tooltip="Eliminar" type="red" />
+                        </template>
+    
+                    </DataTable>
+                </div>
+    
+                <DataTable title="Lista Facturacíon" :data="mockFacturacion" :columns="facturacionClienteColumns"
+                    :default-per-page="5" height="670px">
+    
+                    <template #rowActions>
+                        <BtnTabla icon="FileDown" tooltip="Descargar" type="rose" />
+                    </template>
+    
                 </DataTable>
             </div>
-
-            <DataTable title="Lista Facturacíon" :data="mockFacturacion" :columns="facturacionClienteColumns"
-                :default-per-page="5" height="670px">
-
-                <template #rowActions>
-                    <BtnTabla icon="FileDown" tooltip="Descargar" type="rose" />
-                </template>
-
-            </DataTable>
-        </div>
+        </template>
 
     </div>
 </template>
@@ -92,6 +96,7 @@ import { dominiosClienteColumns } from '../../layouts/colums/dominiosColums';
 import { contactosClienteColumns } from '../../layouts/colums/contactoColums';
 import { facturacionClienteColumns } from '../../layouts/colums/facturacionColums';
 import BtnTabla from '../../components/ui/BtnTabla.vue';
+import LoadingComponent from '../../components/ui/LoadingComponent.vue';
 
 const themeStore = useThemeStore();
 const clienteStore = useClientStore();
@@ -100,6 +105,7 @@ const router = useRoute()
 const idCliente = ref(router.params.id);
 
 const cliente = computed(() => clienteStore.cliente);
+const loading = computed(() => clienteStore.isLoading)
 
 onMounted(async () => {
     await clienteStore.featchCliente(idCliente.value);

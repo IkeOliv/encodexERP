@@ -95,7 +95,7 @@
 
 <script setup>
 import { ref, computed, watch, nextTick, onMounted, onUnmounted, useId } from 'vue'
-import Icon from './Icon.vue'
+import Icon from '../Icon.vue'
 
 defineOptions({ inheritAttrs: false })
 

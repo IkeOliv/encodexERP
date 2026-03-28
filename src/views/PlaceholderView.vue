@@ -18,7 +18,7 @@
       </p>
     </div>
 
-    <RouterLink to="/" class="btn-ghost text-sm">
+    <RouterLink :to="authStore.user?.typeUser == 1  ? '/admin/' : '/client/'" class="btn-ghost text-sm">
       ← Volver al dashboard
     </RouterLink>
   </div>
@@ -27,5 +27,7 @@
 <script setup>
 import { RouterLink } from 'vue-router'
 import { useThemeStore } from '@/stores/themeStore'
+import { useAuthStore } from '../stores/authStore';
 const themeStore = useThemeStore()
+const authStore = useAuthStore()
 </script>

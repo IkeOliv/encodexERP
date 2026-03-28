@@ -9,8 +9,8 @@ const routes = [
     meta: { requiresGuest: true, title: 'Iniciar Sesión' }
   },
   {
-    path: '/',
-    component: () => import('@/layouts/DashboardLayout.vue'),
+    path: '/admin',
+    component: () => import('@/layouts/AdminLayout.vue'),
     meta: { requiresAuth: true },
     children: [
       {
@@ -18,13 +18,6 @@ const routes = [
         name: 'Home',
         component: () => import('@/views/HomeView.vue'),
         meta: { title: 'Dashboard', icon: 'Home' }
-      },
-      // Futuras rutas
-      {
-        path: 'proyectos',
-        name: 'Projects',
-        component: () => import('@/views/PlaceholderView.vue'),
-        meta: { title: 'Proyectos', icon: 'FolderGit2' }
       },
       {
         path: 'clientes',
@@ -37,24 +30,147 @@ const routes = [
         name: 'DetalleCliente',
         component: () => import('@/views/clientes/DetalleClienteView.vue'),
         meta: { title: 'Detalle cliente', icon: 'UserCog' }
-      }, 
+      },
       {
         path: 'servicios',
-        name: 'Services',
         component: () => import('@/views/PlaceholderView.vue'),
-        meta: { title: 'Servicios', icon: 'Cog' }
+        children: [
+          {
+            path: 'catalogo',
+            name: 'Catálogo',
+            component: () => import('@/views/PlaceholderView.vue'),
+            meta: { title: 'Catálogo', icon: 'Package' }
+          },
+          {
+            path: 'planes',
+            name: 'planes',
+            component: () => import('@/views/PlaceholderView.vue'),
+            meta: { title: 'planes', icon: 'Package' }
+          },
+          {
+            path: 'suscripciones',
+            name: 'suscripciones',
+            component: () => import('@/views/PlaceholderView.vue'),
+            meta: { title: 'suscripciones', icon: 'Package' }
+          },
+        ]
+      },
+      {
+        path: 'facturacion',
+        name: 'Facturación',
+        component: () => import('@/views/PlaceholderView.vue'),
+        meta: { title: 'Facturación', icon: 'Receipt' }
+      },
+      {
+        path: 'Soporte',
+        name: 'soporte',
+        component: () => import('@/views/PlaceholderView.vue'),
+        meta: { title: 'Soporte', icon: 'LifeBuoy' }
       },
       {
         path: 'reportes',
-        name: 'Reports',
         component: () => import('@/views/PlaceholderView.vue'),
-        meta: { title: 'Reportes', icon: 'FileSpreadsheet' }
-      }
+        children: [
+          {
+            path: 'ingresos',
+            name: 'Ingresos',
+            component: () => import('@/views/PlaceholderView.vue'),
+            meta: { title: 'Ingresos', icon: 'Package' }
+          },
+          {
+            path: 'churn',
+            name: 'Churn',
+            component: () => import('@/views/PlaceholderView.vue'),
+            meta: { title: 'Churn', icon: 'Package' }
+          },
+          {
+            path: 'uso',
+            name: 'Uso por servicio',
+            component: () => import('@/views/PlaceholderView.vue'),
+            meta: { title: 'Uso por servicio', icon: 'Package' }
+          },
+        ]
+      },
+      {
+        path: 'configuracion',
+        component: () => import('@/layouts/ConfiguracionLayout.vue'),
+        children: [
+          {
+            path: 'usuarios',
+            name: 'Usuarios del sistema',
+            component: () => import('@/views/admin/UserView.vue'),
+            meta: { title: 'Usuarios', icon: 'Package' }
+          },
+          {
+            path: 'roles',
+            name: 'Roles y permisos',
+            component: () => import('@/views/PlaceholderView.vue'),
+            meta: { title: 'Roles y permisos', icon: 'Package' }
+          },
+          {
+            path: 'integraciones',
+            name: 'Integraciones',
+            component: () => import('@/views/PlaceholderView.vue'),
+            meta: { title: 'Integraciones', icon: 'Package' }
+          },
+          {
+            path: 'notificaciones',
+            name: 'Notificaciones',
+            component: () => import('@/views/PlaceholderView.vue'),
+            meta: { title: 'Notificaciones', icon: 'Package' }
+          },
+          {
+            path: 'general',
+            name: 'General',
+            component: () => import('@/views/PlaceholderView.vue'),
+            meta: { title: 'General', icon: 'Package' }
+          },
+        ]
+      },
+
     ]
   },
   {
+    path: '/client',
+    component: () => import('@/layouts/ClienteLayout.vue'),
+    meta: { requiresAuth: true },
+    children: [
+      {
+        path: '',
+        name: 'ClienHome',
+        component: () => import('@/views/client/HomeView.vue'),
+        meta: { title: 'Dashboard', icon: 'Home' }
+      },
+      {
+        path: 'servicios',
+        name: 'Mis Servicios',
+        component: () => import('@/views/PlaceholderView.vue'),
+        meta: { title: 'Mis Servicios', icon: 'Package' }
+      },
+      {
+        path: 'facturacion',
+        name: 'Facturación',
+        component: () => import('@/views/PlaceholderView.vue'),
+        meta: { title: 'Facturación', icon: 'Receipt' }
+      },
+      {
+        path: 'soporte',
+        name: 'Soporte',
+        component: () => import('@/views/PlaceholderView.vue'),
+        meta: { title: 'Soporte', icon: 'LifeBuoy' }
+      },
+      {
+        path: 'buzon',
+        name: 'Buzón',
+        component: () => import('@/views/PlaceholderView.vue'),
+        meta: { title: 'Buzón', icon: 'MessageSquare' }
+      },
+    ]
+  },
+
+  {
     path: '/:pathMatch(.*)*',
-    redirect: '/'
+    redirect: '/login'
   }
 ]
 

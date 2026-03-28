@@ -135,6 +135,7 @@
         <span class="text-primary-500">v1.0.0</span>
       </p>
     </div>
+    
   </div>
 </template>
 
@@ -208,7 +209,7 @@ async function handleLogin() {
   })
 
   if (result.success) {
-    const redirect = route.query.redirect || '/'
+    const redirect = authStore.user.typeUser == 1 ? '/admin' : '/client'
     router.push(redirect)
   }
 }
