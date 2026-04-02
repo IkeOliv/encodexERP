@@ -13,6 +13,7 @@ export const useAuthStore = defineStore('auth', () => {
   const isAuthenticated = computed(() => !!token.value)
   const userName = computed(() => user.value?.name || 'Usuario')
   const userRole = computed(() => user.value?.role || 'admin')
+  const userIsAdmin = computed(() => user.value?.isAdmin || false )
 
   // Actions
   async function login(credentials) {
@@ -21,17 +22,16 @@ export const useAuthStore = defineStore('auth', () => {
 
     try {
       // TODO: Connect to real API via authService
-      const response = await authService.login(credentials)
+      const { data } = await authService.login(credentials)
 
-      token.value = response.data.access_token
-      //user.value = response.data.user
+      token.value = data.data.token
 
-      if (credentials.email && credentials.password) {
+      if (token.value) {
         const mockUser = {
           id: 1,
-          name: 'Admin Encodex',
+          name: data.data.name,
           email: credentials.email,
-          typeUser: '1',
+          isAdmin: data.data.isAdmin,
           avatar: null
         }
         
@@ -97,6 +97,7 @@ export const useAuthStore = defineStore('auth', () => {
     isAuthenticated,
     userName,
     userRole,
+    userIsAdmin,
     // Actions
     login,
     logout,

@@ -1,114 +1,185 @@
 <template>
-    <div class="space-y-2 animate-fade-up mb-2">
-        <LoadingComponent v-if="loading" v-model="loading" size="xl" :fullHeight="true" variant="spinner" full-height text="Conectando..." />
+    <div class="space-y-2 animate-fade-up">
+        <LoadingComponent v-if="loadingCliente" v-model="loadingCliente" size="xl" :fullHeight="true" variant="spinner"
+            full-height text="Conectando..." />
 
-        <template v-else>
+        <div class="space-y-2 animate-fade-up mb-2" v-else>
             <!-- Header -->
             <div>
                 <h1 class="font-display text-3xl font-bold mb-1"
                     :class="themeStore.isDark ? 'text-white' : 'text-primary-900'">
-                    {{ cliente.name }} <!-- <span class="badge badge-success">{{ format(cliente.creation, 'medium') }}</span> -->
+                    {{ cliente.name }}
+                    <!-- <span class="badge badge-success">{{ format(cliente.creation, 'medium') }}</span> -->
                 </h1>
                 <p class="text-sm" :class="themeStore.isDark ? 'text-gray-400' : 'text-gray-500'">
                     Domicilio: {{ cliente.domicilio ?? 'SIN DEFINIR' }}
                 </p>
             </div>
-    
+
             <div class="space-y-4">
+                <!--todos ----------------- SERVICOS  ---------------------- -->
                 <DataTable title="Lista de servicios " :data="mockServicios" :columns="servicioClienteColums"
-                    :default-per-page="5" height="670px">
+                    :default-per-page="5">
                     <template #actions>
-                        <button class="btn-primary text-sm py-1.5 px-3" @click="push.success('Guardado correctamente')">+
+                        <button class="btn-primary text-sm py-1.5 px-3"
+                            @click="push.success('Guardado correctamente')">+
                             Nuevo</button>
                     </template>
                     <template #rowActions>
                         <BtnTabla icon="Eye" tooltip="Ver Servicio" type="green" />
                     </template>
                 </DataTable>
-    
+
+                <!--todos ----------------- CONTRATOS  ---------------------- -->
                 <DataTable title="Lista de contratos" :data="mockContratos" :columns="contratosClienteColumns"
-                    :default-per-page="5" height="670px">
+                    :default-per-page="5">
                     <template #actions>
-                        <button class="btn-primary text-sm py-1.5 px-3" @click="push.success('Guardado correctamente')">+
+                        <button class="btn-primary text-sm py-1.5 px-3"
+                            @click="push.success('Guardado correctamente')">+
                             Nuevo</button>
                     </template>
-    
+
                     <template #rowActions>
                         <BtnTabla icon="Eye" tooltip="Ver Contrato" type="green" />
                     </template>
-    
+
                 </DataTable>
-    
+
                 <div class="grid grid-cols-1 md:grid-cols-2 gap-3">
-    
+                    <!--todos ----------------- DOMINIOS  ---------------------- -->
                     <DataTable title="Lista de dominios" :data="mockDominios" :columns="dominiosClienteColumns"
-                        :default-per-page="5" height="670px">
+                        :default-per-page="5">
                         <template #actions>
                             <button class="btn-primary text-sm py-1.5 px-3"
                                 @click="push.success('Guardado correctamente')">+ Nuevo</button>
                         </template>
-    
+
                         <template #rowActions>
                             <BtnTabla icon="Eye" tooltip="Ver Dominio" type="green" />
                         </template>
-    
+
                     </DataTable>
-    
-                    <DataTable title="Lista de contactos" :data="mockContactos" :columns="contactosClienteColumns"
-                        :default-per-page="5" height="670px">
+
+                    <!--todos ----------------- CONTACTOS  ---------------------- -->
+                    <DataTable title="Lista de contactos" :data="contactos" :loading="loadingContacto"
+                        :columns="contactosClienteColumns" :default-per-page="5">
                         <template #actions>
-                            <button class="btn-primary text-sm py-1.5 px-3"
-                                @click="push.success('Guardado correctamente')">+ Nuevo</button>
+                            <Btn text="Nuevo" icon="Plus" @click.stop="showCreateContacto = true" />
                         </template>
-    
-                        <template #rowActions>
-                            <BtnTabla icon="Trash2" tooltip="Eliminar" type="red" />
+
+                        <template #cell-name="{ row }">
+                            <div class="flex items-center gap-3">
+                                <div
+                                    class="w-8 h-8 bg-primary-300/10 border border-primary-500 text-primary-500 rounded-lg flex items-center justify-center flex-shrink-0 font-display font-bold text-xs">
+                                    {{ row.name.charAt(0) }}
+                                </div>
+                                <div>
+                                    <p class="font-display font-semibold text-sm"
+                                        :class="themeStore.isDark ? 'text-white' : 'text-primary-900'">{{ row?.name }}
+                                    </p>
+                                    <p class="text-xs" :class="themeStore.isDark ? 'text-gray-500' : 'text-gray-400'">
+                                        {{ row.email }}
+                                    </p>
+                                </div>
+                            </div>
                         </template>
-    
+
+                        <template #rowActions="{ row }">
+                            <BtnTabla icon="FilePenLine" tooltip="Editar"  type="blue" @click.stop="editarContacto(row)" />
+                            <BtnTabla icon="Trash2" tooltip="Eliminar" type="red" @click.stop="deleteContacto(row)" />
+                        </template>
+
                     </DataTable>
                 </div>
-    
+
                 <DataTable title="Lista Facturacíon" :data="mockFacturacion" :columns="facturacionClienteColumns"
-                    :default-per-page="5" height="670px">
-    
+                    :default-per-page="5">
+
                     <template #rowActions>
                         <BtnTabla icon="FileDown" tooltip="Descargar" type="rose" />
                     </template>
-    
+
                 </DataTable>
             </div>
-        </template>
+
+            <!-- MODAL PARA CREAR UN CONTACTO -->
+            <Modal v-model="showCreateContacto" title="Crear contacto"
+                subtitle="Añadir un nuevo contacto a la lista del cliente" size="md" :cancel-text="null">
+                <CreateContactoModal :cliente-id="idCliente" @create="showCreateContacto = false" />
+            </Modal>
+            <!-- MODAL PARA ACTUALIZAR UN CONTACTO -->
+            <Modal v-model="showEditContacto" title="Editar contacto"
+                subtitle="Editar el contacto" size="md" :cancel-text="null">
+                <UpdateContactoModal :contacto-id="selectedContacto.id" @update="showEditContacto = false"  />
+            </Modal>
+
+            <!-- MODAL PARA ELIMINAR UN CONTACTO -->
+            <Modal v-model="showDeleteContacto" title="Eliminar Contacto" subtitle="Esta acción no se puede deshacer"
+                variant="danger" confirm-text="Sí, eliminar"
+                @confirm="async () => { await contactoStore.handleDeleteContacto(selectedContacto.id, idCliente), showDeleteContacto = false }">
+                ¿Estás seguro de que deseas eliminar a <strong>{{ selectedContacto.name }}</strong>?
+            </Modal>
+
+        </div>
 
     </div>
 </template>
 
 <script setup>
-import { useThemeStore } from '@/stores/themeStore'
+// Vue
 import { computed, onMounted, ref } from 'vue';
 import { useRoute } from 'vue-router';
+// Store
+import { useThemeStore } from '@/stores/themeStore'
+import { useContactStore } from '../../stores/contactStore';
 import { useClientStore } from '@/stores/clientStore';
-import { push } from 'notivue';
-import DataTable from '../../components/ui/DataTable.vue';
+// Colums
 import { servicioClienteColums } from '../../layouts/colums/ServiciosColums';
-import { format } from '@formkit/tempo';
 import { contratosClienteColumns } from '../../layouts/colums/contratosColums';
 import { dominiosClienteColumns } from '../../layouts/colums/dominiosColums';
 import { contactosClienteColumns } from '../../layouts/colums/contactoColums';
 import { facturacionClienteColumns } from '../../layouts/colums/facturacionColums';
+// Componentes 
+import Btn from '../../components/ui/Btn.vue';
+import Modal from '../../components/ui/Modal.vue';
 import BtnTabla from '../../components/ui/BtnTabla.vue';
+import DataTable from '../../components/ui/DataTable.vue';
 import LoadingComponent from '../../components/ui/LoadingComponent.vue';
+import CreateContactoModal from '../../layouts/modals/contactos/CreateContactoModal.vue';
+import UpdateContactoModal from '../../layouts/modals/contactos/UpdateContactoModal.vue';
+// UI (otros)
+import { push } from 'notivue';
+import { format } from '@formkit/tempo';
 
+
+const router = useRoute()
+// Store
 const themeStore = useThemeStore();
 const clienteStore = useClientStore();
-const router = useRoute()
+const contactoStore = useContactStore();
 
 const idCliente = ref(router.params.id);
-
+//clientes
 const cliente = computed(() => clienteStore.cliente);
-const loading = computed(() => clienteStore.isLoading)
+const loadingCliente = computed(() => clienteStore.isLoading);
+//contactos
+const contactos = computed(() => contactoStore.contactos);
+const loadingContacto = computed(() => clienteStore.isLoading);
+const selectedContacto = ref(null);
+
+//Modals
+const showCreateContacto = ref(false);
+const showEditContacto = ref(false);
+const showDeleteContacto = ref(false);
+
+
+//Funciones -> Contatos
+function editarContacto(row) { selectedContacto.value = row, showEditContacto.value = true };
+function deleteContacto(row) { selectedContacto.value = row, showDeleteContacto.value = true };
 
 onMounted(async () => {
     await clienteStore.featchCliente(idCliente.value);
+    await contactoStore.featchContactos(idCliente.value);
 });
 
 const mockServicios = [
@@ -131,13 +202,6 @@ const mockDominios = [
     { dominio: 'empresa.mx', proveedor: 'NIC México', expiracion: '2025-01-10', estatus: 'Activo', autoRenovar: false },
     { dominio: 'portal-clientes.mx', proveedor: 'Namecheap', expiracion: '2024-11-30', estatus: 'Pendiente', autoRenovar: true },
     { dominio: 'old-sitio.com', proveedor: 'GoDaddy', expiracion: '2024-08-01', estatus: 'Expirado', autoRenovar: false },
-]
-
-const mockContactos = [
-    { nombre: 'Carlos Mendoza', puesto: 'Director General', email: 'cmendoza@empresa.mx', telefono: '55 1234 5678', principal: true },
-    { nombre: 'Ana Rodríguez', puesto: 'Gerente de TI', email: 'arodriguez@empresa.mx', telefono: '55 2345 6789', principal: false },
-    { nombre: 'Luis Torres', puesto: 'Contabilidad', email: 'ltorres@empresa.mx', telefono: '55 3456 7890', principal: false },
-    { nombre: 'Patricia Vega', puesto: 'Coordinadora', email: 'pvega@empresa.mx', telefono: '55 4567 8901', principal: false },
 ]
 
 const mockFacturacion = [

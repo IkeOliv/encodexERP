@@ -56,7 +56,7 @@
         tabindex="-1"
         @click="clear"
       >
-        <Icon name="X" size="14" />
+        <Icon name="CircleX" size="18" />
       </button>
 
       <!-- Password toggle -->
@@ -120,7 +120,7 @@ const props = defineProps({
   readonly:     { type: Boolean, default: false },
   required:     { type: Boolean, default: false },
   optional:     { type: Boolean, default: false },
-  clearable:    { type: Boolean, default: false },
+  clearable:    { type: Boolean, default: true },
   loading:      { type: Boolean, default: false },
   prefixIcon:   { type: String,  default: '' },
   suffixIcon:   { type: String,  default: '' },
@@ -221,7 +221,7 @@ function clear() {
 
 /* ── Action buttons ── */
 .input-action-btn {
-  @apply flex items-center justify-center px-2.5 h-full transition-colors flex-shrink-0;
+  @apply flex items-center justify-center px-1 h-full transition-colors flex-shrink-0;
   @apply dark:text-gray-500 dark:hover:text-gray-300 text-gray-400 hover:text-gray-600;
 }
 

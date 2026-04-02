@@ -57,7 +57,7 @@
         <!-- Modal para eliminar  -->
         <Modal v-model="showDelete" title="Eliminar cliente" subtitle="Esta acción no se puede deshacer" variant="danger" confirm-text="Sí, eliminar" 
             @confirm="async () => {await clienteStore.handleDeleteClient(selectedClient.id), showDelete = false }" >
-            ¿Estás seguro de que deseas eliminar a <strong>Cliente</strong>?
+            ¿Estás seguro de que deseas eliminar a <strong>{{ selectedClient.name }}</strong>?
         </Modal>
     
     </div>

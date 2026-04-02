@@ -128,7 +128,6 @@
           {{ authStore.isLoading ? 'Autenticando...' : 'Ingresar al panel' }}
         </button>
       </div>
-
       <!-- Footer -->
       <p class="text-center text-xs mt-8" :class="themeStore.isDark ? 'text-gray-600' : 'text-gray-400'">
         © {{ new Date().getFullYear() }} Encodex · Consultora TI ·
@@ -209,7 +208,7 @@ async function handleLogin() {
   })
 
   if (result.success) {
-    const redirect = authStore.user.typeUser == 1 ? '/admin' : '/client'
+    const redirect = authStore.userIsAdmin ? '/admin' : '/client'
     router.push(redirect)
   }
 }
