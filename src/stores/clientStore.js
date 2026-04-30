@@ -16,7 +16,7 @@ export const useClientStore = defineStore('clientStore', () => {
             isLoading.value = true;
 
             const { data } = await clientService.all();
-            clients.value = data;
+            clients.value = data.data.items;
 
             return { success: true }
         } catch (err) {

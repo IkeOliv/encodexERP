@@ -1,5 +1,5 @@
 <template>
-    <button class="btn-primary text-sm flex items-center gap-2">
+    <button class="btn-primary text-sm flex items-center gap-1">
         <icon :name="props.icon" :size="16"/>
         {{ props.text  }}
     </button>

@@ -136,11 +136,19 @@
 
         <!-- Page title -->
         <div class="flex items-center gap-2">
-          <span class="font-display font-semibold text-sm flex"
+          <span class="font-display font-semibold text-sm flex "
             :class="themeStore.isDark ? 'text-gray-400' : 'text-gray-500'">
             <Icon name="House" class="h-4 w-4 mr-1.5" />
             Panel
           </span>
+          <template v-if="route.meta.father">
+            <span :class="themeStore.isDark ? 'text-gray-600' : 'text-gray-300'">/</span>
+            <span @click.stop="router.push({name: route.meta.father.to})" class="font-display font-semibold text-sm flex cursor-pointer" 
+            :class="themeStore.isDark ? 'text-gray-400' : 'text-gray-500'">
+              <Icon :name="route.meta.father.icon" class="h-4 w-4 mr-1.5" />
+              {{ route.meta.father.name }}
+            </span>
+          </template>
           <span :class="themeStore.isDark ? 'text-gray-600' : 'text-gray-300'">/</span>
           <span class="font-display font-semibold text-sm flex"
             :class="themeStore.isDark ? 'text-white' : 'text-primary-900'">

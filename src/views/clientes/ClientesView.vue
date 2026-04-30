@@ -27,8 +27,7 @@
                         {{ row.name.charAt(0) }}
                     </div>
                     <div>
-                        <p class="font-display font-semibold text-sm" :class="themeStore.isDark ? 'text-white' : 'text-primary-900'">{{ row?.name }}
-                        </p>
+                        <Link :label="row?.name" @click="viewRow(row)" />
                         <!-- <p class="text-xs" :class="themeStore.isDark ? 'text-gray-500' : 'text-gray-400'">
                             {{ row.rfc }}
                         </p> -->
@@ -39,7 +38,6 @@
             <!-- Slot: acciones por fila -->
             <template #rowActions="{ row }">
                 <BtnTabla @click.stop="editRow(row)"   icon="FilePenLine" tooltip="Editar"  type="blue" />
-                <BtnTabla @click.stop="viewRow(row)"   icon="Eye"         tooltip="Ver"  type="emerald" />
                 <BtnTabla @click.stop="deleteRow(row)" icon="Eraser"      tooltip="Eliminar"  type="rose" />
             </template>
         </DataTable>
@@ -76,6 +74,7 @@ import { clientColums } from '@/layouts/colums/clienteColums'
 import DataTable from '@/components/ui/DataTable.vue'
 import { useRouter } from 'vue-router'
 import UpdateClienteModal from '../../layouts/modals/cliente/UpdateClienteModal.vue'
+import Link from '../../components/ui/link.vue'
 
 // Store
 const themeStore = useThemeStore();

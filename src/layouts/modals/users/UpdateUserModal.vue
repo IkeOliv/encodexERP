@@ -11,8 +11,8 @@
             <div class="grid grid-cols-2 gap-3" >
                 <AppInput  v-model="user.email" label="Correo" />
                 <AppInput  v-model="user.password" label="Contraseña" />
-                <AppSelect v-model="user.userTypeId" label="Tipo de usuario"  :options="[{label: 'Cliente', value: 1}, {label: 'Administrador', value: 0}]" />
-                <AppSelect v-model="user.status" label="Status"  :options="[{label: 'Activo', value: true}, {label: 'Desactivado', value: false}]" />
+                <AppSelect v-model="user.userTypeId" label="Tipo de usuario" :options="usertype" />
+                <AppSelect v-model="user.status" label="Status"  :options="userStatus" />
             </div>
             <div class="flex justify-end">
                 <Btn text="Guardar" icon="Save" type="button" @click.stop="handleSubmit" />
@@ -28,6 +28,7 @@ import AppInput from '../../../components/inputs/AppInput.vue';
 import AppSelect from '../../../components/inputs/AppSelect.vue';
 import Btn from '../../../components/ui/Btn.vue';
 import LoadingComponent from '../../../components/ui/LoadingComponent.vue';
+import { userStatus, usertype } from '../../../enums/userEnums';
 
 const userStore = useUserStore();
 
@@ -52,7 +53,7 @@ async function handleSubmit() {
 }
 
 onMounted(async () => {
-    await userStore.featchUser(props?.user?.uuid);
+    await userStore.featchUser(props?.user?.id);
 })
 </script>
 

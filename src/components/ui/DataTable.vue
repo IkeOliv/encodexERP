@@ -127,7 +127,7 @@
                                     <span class="td-currency">{{ formatCurrency(row[col.key]) }}</span>
                                 </template>
                                 <template v-else-if="col.type === 'date'">
-                                    <span class="td-text">{{ formatDate(row[col.key]) }}</span>
+                                    <span class="td-text">{{ format(row[col.key], 'medium') ?? formatDate(row[col.key]) }}</span>
                                 </template>
                                 <template v-else>
                                     <span class="td-text" :title="String(row[col.key] ?? '')">{{ row[col.key] ?? '—'
@@ -265,6 +265,7 @@
 <script setup>
 import { ref, computed, watch } from 'vue'
 import Icon from '../Icon.vue'
+import { date, format } from '@formkit/tempo'
 
 const props = defineProps({
     title: { type: String, default: '' },

@@ -12,8 +12,8 @@ export const useAuthStore = defineStore('auth', () => {
   // Getters
   const isAuthenticated = computed(() => !!token.value)
   const userName = computed(() => user.value?.name || 'Usuario')
-  const userRole = computed(() => user.value?.role || 'admin')
-  const userIsAdmin = computed(() => user.value?.isAdmin || false )
+  const userRole = computed(() => user.value?.roles[0] || 'admin')
+  const userIsAdmin = computed(() => user.value?.userType == 'superadmin' || false )
 
   // Actions
   async function login(credentials) {
@@ -24,20 +24,12 @@ export const useAuthStore = defineStore('auth', () => {
       // TODO: Connect to real API via authService
       const { data } = await authService.login(credentials)
 
-      token.value = data.data.token
+      token.value = data.data.accessToken
 
-      if (token.value) {
-        const mockUser = {
-          id: 1,
-          name: data.data.name,
-          email: credentials.email,
-          isAdmin: data.data.isAdmin,
-          avatar: null
-        }
-        
-        user.value = mockUser
+      if (token.value) {        
+        user.value = data.data.user
         localStorage.setItem('encodex_token', token.value)
-        localStorage.setItem('encodex_user', JSON.stringify(mockUser))
+        localStorage.setItem('encodex_user', JSON.stringify(user.value))
 
         return { success: true }
       } else {

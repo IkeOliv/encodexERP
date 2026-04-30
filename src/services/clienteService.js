@@ -1,6 +1,6 @@
 import api from "./api"
 
-const RESOURCE = '/client'
+const RESOURCE = '/clients'
 
 export const clientService = {
     all(){

@@ -44,11 +44,11 @@
   }
 
   .btn-primary {
-    @apply bg-primary-500 hover:bg-primary-400 text-white font-display font-semibold px-6 py-3 rounded-xl transition-all duration-300 shadow-lg shadow-primary-500/20 hover:shadow-primary-500/40 hover:scale-[1.02] active:scale-[0.98];
+    @apply bg-primary-500 hover:bg-primary-400 text-white font-display font-semibold py-1.5 px-3 rounded-xl transition-all duration-300 shadow-lg shadow-primary-500/20 hover:shadow-primary-500/40 hover:scale-[1.02] active:scale-[0.98];
   }
 
   .btn-ghost {
-    @apply bg-transparent border border-primary-500/30 hover:border-primary-400 text-primary-400 hover:text-primary-300 font-display font-medium px-6 py-3 rounded-xl transition-all duration-300 hover:bg-primary-500/10;
+    @apply bg-transparent border border-primary-500/30 hover:border-primary-400 text-primary-400 hover:text-primary-300 font-display font-medium py-1.5 px-3 rounded-xl transition-all duration-300 hover:bg-primary-500/10;
   }
 
   .nav-item {
@@ -793,7 +793,7 @@
    INLINE
 ════════════════════════════════════ */
   .loading-inline {
-    @apply flex w-full py-8;
+    @apply flex  w-full py-8;
   }
 
   .loading-center {
@@ -809,7 +809,6 @@
   }
 
   .loading-full-height {
-    @apply min-h-[200px];
   }
 }
 

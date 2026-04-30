@@ -114,7 +114,7 @@
         </div>
 
         <!-- Login Button -->
-        <button @click="handleLogin" :disabled="authStore.isLoading"
+        <button @click.stop="handleLogin"  :disabled="authStore.isLoading"
           class="btn-primary w-full flex items-center justify-center gap-3 text-base"
           :class="{ 'opacity-70 cursor-not-allowed': authStore.isLoading }">
           <svg v-if="authStore.isLoading" class="w-5 h-5 animate-spin" fill="none" viewBox="0 0 24 24">
@@ -154,10 +154,10 @@ const themeStore = useThemeStore()
 const showPassword = ref(false)
 
 const form = reactive({
-  email: 'ike',
-  password: '1234',
-  remember: false,
-  origin: "web",
+  email: 'email@email.com',
+  password: '123456',
+  //remember: false,
+  //origin: "web",
 })
 
 const errors = reactive({
@@ -204,7 +204,6 @@ async function handleLogin() {
   const result = await authStore.login({
     email: form.email,
     password: form.password,
-    remember: form.remember
   })
 
   if (result.success) {

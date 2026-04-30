@@ -9,13 +9,13 @@ export default defineConfig({
       '@': resolve(__dirname, 'src')
     }
   },
-  server: {
+  /* server: {
     proxy: {
       '/api': {
-        target: 'https://api.encodex.com.mx',
+        target: 'https://localhost:44389',
         changeOrigin: true,
         secure: true
       }
     }
-  }
+  } */
 })

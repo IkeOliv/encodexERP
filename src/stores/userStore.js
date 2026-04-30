@@ -16,11 +16,11 @@ export const useUserStore = defineStore('userStore', () => {
             isLoading.value = true;
 
             const { data } = await userService.all();
-            users.value = data;
+            users.value = data.data.items;
 
             return { success: true }
         } catch (err) {
-            error.value = err.message || 'Error al traer los usuarios'
+            error.value = err.response.data.message || 'Error al traer los usuarios'
             push.error(error.value);
             return { success: false, error: error.value }
         }finally{
@@ -51,7 +51,7 @@ export const useUserStore = defineStore('userStore', () => {
             isLoading.value = true;
 
             const { data } = await userService.find(uuid);
-            user.value = data;
+            user.value = data.data;
 
             return { success: true }
         } catch (err) {

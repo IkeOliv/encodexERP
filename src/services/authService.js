@@ -7,7 +7,7 @@ export const authService = {
    * @param {{ email: string, password: string }} credentials
    */
   login(credentials) {
-    return api.post('/login', credentials)
+    return api.post('/auth/login', credentials)
   },
 
   /**

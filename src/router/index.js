@@ -23,13 +23,13 @@ const routes = [
         path: 'clientes',
         name: 'Clients',
         component: () => import('@/views/clientes/ClientesView.vue'),
-        meta: { title: 'Clientes', icon: 'UsersRound' }
+        meta: { title: 'Clientes', icon: 'UsersRound',  }
       },
       {
         path: 'clientes/:id',
         name: 'DetalleCliente',
         component: () => import('@/views/clientes/DetalleClienteView.vue'),
-        meta: { title: 'Detalle cliente', icon: 'UserCog' }
+        meta: { title: 'Detalle cliente', icon: 'UserCog', father: { name: "Clientes" , to: "Clients" , icon: 'UsersRound',} }
       },
       {
         path: 'servicios',
@@ -104,7 +104,7 @@ const routes = [
           {
             path: 'roles',
             name: 'Roles y permisos',
-            component: () => import('@/views/PlaceholderView.vue'),
+            component: () => import('@/views/admin/RolePermisionView.vue'),
             meta: { title: 'Roles y permisos', icon: 'Package' }
           },
           {

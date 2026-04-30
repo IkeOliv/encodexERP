@@ -41,7 +41,7 @@ const SpinnerContent = defineComponent({
             sm: { box: 'w-6 h-6', dot: 'w-1.5 h-1.5', bar: 'h-4', text: 'text-xs', gap: 'gap-2' },
             md: { box: 'w-10 h-10', dot: 'w-2 h-2', bar: 'h-5', text: 'text-sm', gap: 'gap-3' },
             lg: { box: 'w-16 h-16', dot: 'w-3 h-3', bar: 'h-6', text: 'text-base', gap: 'gap-4' },
-            xl: { box: 'w-24 h-24', dot: 'w-4 h-4', bar: 'h-8', text: 'text-lg', gap: 'gap-5' },
+            xl: { box: 'w-32 h-32', dot: 'w-4 h-4', bar: 'h-8', text: 'text-lg', gap: 'gap-5' },
         }
 
         return () => {
